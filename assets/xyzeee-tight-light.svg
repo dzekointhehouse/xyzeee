@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 72" width="520" height="72">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6C3CE1"/>
+      <stop offset="100%" stop-color="#E14ECE"/>
+    </linearGradient>
+  </defs>
+
+  <text x="0" y="57" font-family="'Courier New', 'SF Mono', monospace"
+        font-size="72" font-weight="700" letter-spacing="14">
+    <tspan fill="#F5F3FF">XYZ</tspan><tspan fill="url(#grad)">EEE</tspan>
+  </text>
+</svg>
