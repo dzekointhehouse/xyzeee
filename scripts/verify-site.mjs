@@ -7,6 +7,7 @@ const requiredFiles = [
   'styles.css',
   'assets/xyzeee-tight-light.svg',
   'assets/dancing-feet-logo.png',
+  'assets/dancing-feet-logo.webp',
 ];
 
 const failures = [];
@@ -24,6 +25,14 @@ if (failures.length === 0) {
 
   const checks = [
     ['company name', html.includes('Xyxeee AB')],
+    ['seo title', html.includes('<title>Xyxeee AB | Full-stack software consulting</title>')],
+    ['canonical url', html.includes('<link rel="canonical" href="https://xyzeee.io/">')],
+    ['favicon configured', html.includes('<link rel="icon" href="assets/xyzeee-tight-light.svg" type="image/svg+xml">')],
+    ['open graph title', html.includes('<meta property="og:title" content="Xyxeee AB | Full-stack software consulting">')],
+    ['open graph url', html.includes('<meta property="og:url" content="https://xyzeee.io/">')],
+    ['open graph image', html.includes('<meta property="og:image" content="https://xyzeee.io/assets/dancing-feet-logo.png">')],
+    ['twitter card configured', html.includes('<meta name="twitter:card" content="summary_large_image">')],
+    ['organization structured data', html.includes('"@type": "Organization"') && html.includes('"url": "https://xyzeee.io/"') && html.includes('"telephone": "+46739657247"')],
     ['hero headline', html.includes('Crafting modern apps, integrations, and digital experiences')],
     ['hero avoids repeated company name', !html.includes('Software consulting and product development from Xyxeee AB')],
     ['consulting copy remains in hero', html.includes('full-stack software consulting')],
@@ -33,6 +42,7 @@ if (failures.length === 0) {
     ['portfolio section removed', !html.includes('id="portfolio"')],
     ['portfolio nav link removed', !html.includes('href="#portfolio"')],
     ['dancing feet logo used', html.includes('assets/dancing-feet-logo.png')],
+    ['optimized webp image used', html.includes('assets/dancing-feet-logo.webp')],
     ['dancing feet logo linked', html.includes('href="https://dancingfeet.app/"')],
     ['dancing feet logo is monochrome', css.includes('filter: grayscale(1)')],
     ['dancing feet logo background is darker', css.includes('contrast(2.9)') && !css.includes('brightness(0.48)')],
